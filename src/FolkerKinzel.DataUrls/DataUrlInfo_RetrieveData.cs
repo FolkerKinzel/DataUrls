@@ -41,10 +41,9 @@ public readonly partial struct DataUrlInfo
                 return false;
             }
 
-            int bomLength = GetEncoding(data, out Encoding enc);
-
             try
             {
+                int bomLength = GetEncoding(data, out Encoding enc);
                 text = enc.GetString(data, bomLength, data.Length - bomLength);
                 return true;
             }
@@ -141,11 +140,20 @@ public readonly partial struct DataUrlInfo
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public string GetFileTypeExtension() => MimeString.ToFileTypeExtension(MimeType.Span);
 
+    /// <summary>
+    /// Initializes an <see cref="Encoding"/> from
+    /// the BOM and tries to read it from the MIME type if no BOM is present.
+    /// </summary>
+    /// <param name="data">The byte array containing the data.</param>
+    /// <param name="enc">When this method returns, contains the initialized encoding.</param>
+    /// <returns>The length of the BOM, or 0 if no BOM is present.</returns>
+    /// <exception cref="ArgumentException">Thrown when the encoding specified in the MIME type 
+    /// is not supported.</exception>
     private int GetEncoding(byte[] data, out Encoding enc)
     {
         int codePage = TextEncodingConverter.GetCodePage(data, out int bomLength);
 
-        enc = TryGetEncodingFromMimeType(out string? charsetName)
+        enc = bomLength == 0 && TryGetEncodingFromMimeType(out string? charsetName)
                    ? TextEncoding.InitThrowingEncoding(charsetName)
                    : TextEncoding.InitThrowingEncoding(codePage);
 

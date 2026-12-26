@@ -6,7 +6,7 @@ internal static class TextEncoding
         => TextEncodingConverter.GetEncoding(codePage,
                                              EncoderFallback.ExceptionFallback,
                                              DecoderFallback.ExceptionFallback,
-                                             true);
+                                             false);
 
     internal static Encoding InitThrowingEncoding(string encodingName)
         => TextEncodingConverter.GetEncoding(encodingName,
