@@ -12,7 +12,7 @@
     <PackageIcon>Logo.png</PackageIcon>
     <PackageReadmeFile>NugetReadme.md</PackageReadmeFile>
     <Version>2.0.8</Version>
-    <FileVersion>2.0.8.2</FileVersion>
+    <FileVersion>2.0.8.4</FileVersion>
     <AssemblyVersion>2.0.0.0</AssemblyVersion>
     <Description>.NET library that supports working with "data" URLs (RFC 2397)</Description>
     <PackageTags>dataURL RFC2397</PackageTags>
