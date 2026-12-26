@@ -6,7 +6,8 @@ internal static class TextEncoding
         => TextEncodingConverter.GetEncoding(codePage,
                                              EncoderFallback.ExceptionFallback,
                                              DecoderFallback.ExceptionFallback,
-                                             false);
+                                             true); // Probably future .NET versions won't support all Encodings with BOM.
+                                                    // The method should throw if this happens.
 
     internal static Encoding InitThrowingEncoding(string encodingName)
         => TextEncodingConverter.GetEncoding(encodingName,
